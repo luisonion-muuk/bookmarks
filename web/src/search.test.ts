@@ -91,3 +91,12 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("Résumé", url), "é")).toBe(true);
   });
 });
+
+describe("matchesSearch regressions", () => {
+  it("CR-1: matches the url fragment, since the full url is searched exactly as stored (search D21)", () => {
+    const withFragment = { title: "x", url: "https://a.com/p#intro", tags: [] };
+    expect(matchesSearch(withFragment, "intro")).toBe(true);
+    expect(matchesSearch(withFragment, "#intro")).toBe(true);
+    expect(matchesSearch(withFragment, "p#in")).toBe(true);
+  });
+});
